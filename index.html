@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="author" content="Ali Gul">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bear Hunter Ninja Game Part 3</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 50px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        #result {
+            font-size: 1.2em;
+            padding: 15px;
+            border: 1px solid #ddd;
+            background-color: #fff;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Bear Hunter Ninja</h1>
+    <p id="result">Game results will appear here after you choose to quit.</p>
+
+    <script>
+        
+        const GAME_CHOICES = ["Bear", "Ninja", "Hunter"];
+        
+        let playersName;          // Stores the player's name
+        let playersInput;         // Stores the raw input from the choice prompt
+        let playersChoice;        // Stores the standardized (Forced Case) choice
+        let computersChoice;      // Stores the computer's randomized choice
+        let winnerMessage;        // Stores the result of a single round (tie, win, lose)
+        let finalOutputMessage;   // Stores the concatenated output string for the last round
+        let choiceDescription;    // Stores the player's choice description (used with switch)
+        let playAgainPrompt;      // Stores the input from the "play again" prompt
+        let keepPlaying = true;   // Loop control variable (Requirement: Meaningful variable names)
+
+        // Welcome the player and collect their name
+        playersName = prompt("Welcome to Bear Hunter Ninja! Please enter your name to get started:") || "Guest";
+
+        // Greet the player
+        alert('Hi ' + playersName + '! Let\'s play!!');
+
+       
+        do {
+            // Prompts the player for their choice
+            playersInput = prompt(`Who are you: Bear, Ninja, or Hunter?`);
+
+            // Handles the cancel button
+            if (playersInput === null) {
+                alert(`${playersName}, you chose to cancel the game. The final results will now be displayed.`);
+                keepPlaying = false;
+                break; // Exit the loop
+            }
+
+            playersChoice = playersInput.charAt(0).toUpperCase() + playersInput.substring(1).toLowerCase();   
+            // Handling the EMPTY or INVALID input
+            if (playersChoice === "" || !GAME_CHOICES.includes(playersChoice)) {
+                alert(`Invalid choice: "${playersInput}". Please enter one of the following: Bear, Ninja, or Hunter.`);
+                continue; // Skips round, restarts loop
+            }
+
+            const randomIndex = Math.floor(Math.random() * GAME_CHOICES.length);
+            computersChoice = GAME_CHOICES[randomIndex];
+
+            switch (playersChoice) {
+                case "Bear":
+                    choiceDescription = `${playersName} chose Bear!`;
+                    break;
+                case "Ninja":
+                    choiceDescription = `${playersName} chose Ninja!`;
+                    break;
+                case "Hunter":
+                    choiceDescription = `${playersName} chose Hunter!`;
+                    break;
+                default:
+                    choiceDescription = `${playersName} made an invalid choice.`;
+                    break;
+            }
+
+            if (playersChoice === computersChoice) {
+                winnerMessage = "It's a tie!!";
+            } 
+            else if (
+                (playersChoice === "Bear" && computersChoice === "Ninja") ||
+                (playersChoice === "Ninja" && computersChoice === "Hunter") ||
+                (playersChoice === "Hunter" && computersChoice === "Bear")
+            ) {
+                winnerMessage = "You win!!";
+            } 
+            else {
+                winnerMessage = "The computer wins!";
+            }
+
+            finalOutputMessage = `${choiceDescription}\nThe computer chose ${computersChoice}!\n${winnerMessage}\n`;
+
+            alert(finalOutputMessage);
+
+            // Displays results and prompts to play again
+            playAgainPrompt = prompt(`${finalOutputMessage}\n\nDo you want to play again? (Yes/No)`);
+
+            // play again response
+            if (playAgainPrompt !== null) {
+            playAgainPrompt = playAgainPrompt.charAt(0).toUpperCase() + playAgainPrompt.substring(1).toLowerCase();            }
+
+            // Checks if the player wants to stop
+            if (playAgainPrompt === "No" || playAgainPrompt === null) {
+                keepPlaying = false;
+            }
+
+        } while (keepPlaying);
+
+
+        // Output 1 HTML page
+        document.getElementById("result").innerHTML = `${finalOutputMessage}`;
+
+        // Output 2 Console
+        console.log(`${finalOutputMessage}`);
+
+    </script>
+</body>
+</html>
